@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pro-Pharmacy Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- External Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header section for application title -->
+    <header>
+        <div style="width: 40px;"></div>
+        <h2>✚ Pro-Pharmacy</h2>
+        <button onclick="toggleTheme()" class="theme-btn">🌙</button>
+    </header>
+
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="card" style="max-width: 400px; margin: 50px auto;">
+            <h2 style="text-align: center;">Welcome Back</h2>
+            <select id="role">
+                <option value="buyer">Customer / Buyer</option>
+                <option value="admin">Pharmacist Admin</option>
+            </select>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()" style="width: 100%; margin-top: 10px;">Sign In</button>
+            <button onclick="showRegister()" style="width: 100%; margin-top: 10px; background: transparent; border: 1px solid var(--primary);">Create Account</button>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registerPage" class="card hidden" style="max-width: 400px; margin: 50px auto;">
+            <h2 style="text-align: center;">Join Pro-Pharmacy</h2>
+            <input type="text" id="regUser" placeholder="New Username">
+            <input type="password" id="regPass" placeholder="New Password">
+            <button onclick="register()" style="width: 100%;">Register Now</button>
+            <button onclick="show('loginPage')" style="width: 100%; margin-top: 10px; background: #6b7280;">Go Back</button>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminPage" class="hidden">
+            <div class="card">
+                <h2>Pharmacist Dashboard</h2>
+                <div id="adminStats"></div>
+            </div>
+            <div class="card">
+                <h3>Add New Inventory</h3>
+                <div class="form-grid">
+                    <input id="mname" placeholder="Medicine Name">
+                    <input id="mprice" type="number" placeholder="Price (₹)">
+                    <input id="mqty" type="number" placeholder="Initial Quantity">
+                    <select id="mcat">
+                        <option>Tablet</option>
+                        <option>Syrup</option>
+                        <option>Injection</option>
+                        <option>Device</option>
+                        <option>Supplement</option>
+                    </select>
+                </div>
+                <button onclick="addMedicine()" style="margin-top: 10px;">Update Inventory</button>
+            </div>
+            <h3>Inventory List</h3>
+            <div id="adminList"></div>
+            <button onclick="logout()" style="background: #374151;">Logout</button>
+        </div>
+
+        <!-- Buyer Store -->
+        <div id="buyerPage" class="hidden">
+            <div class="card">
+                <h2>Medical Store</h2>
+                <div class="form-grid">
+                    <input onkeyup="applyFilters()" id="search" placeholder="Search medicines...">
+                    <div style="display: flex; gap: 10px;">
+                        <select onchange="applyFilters()" id="categoryFilter">
+                            <option value="All">All Categories</option>
+                            <option>Tablet</option>
+                            <option>Syrup</option>
+                            <option>Injection</option>
+                            <option>Device</option>
+                            <option>Supplement</option>
+                        </select>
+                        <select onchange="applyFilters()" id="sort">
+                            <option value="none">Sort By</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="store" style="text-align: center;"></div>
+
+            <!-- Cart Section -->
+            <div class="card">
+                <h3>🛒 Your Cart</h3>
+                <div id="cart"></div>
+                <div style="font-size: 20px; font-weight: 700; margin: 15px 0;">Total: ₹<span id="total">0</span></div>
+                <button onclick="checkout()" style="width: 100%; padding: 15px;">Checkout</button>
+            </div>
+            
+            <div class="card">
+                <h3>Recent Orders</h3>
+                <div id="history"></div>
+            </div>
+            
+            <button onclick="logout()" style="background: #374151;">Logout</button>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
